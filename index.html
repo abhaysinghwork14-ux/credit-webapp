@@ -1,1 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loyalty Points App</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="./assets/styles/styles.css" />
+  </head>
+  <body>
+    <header class="container header">
+      <h1>Loyalty Points</h1>
+      <div id="authBar" class="auth-bar hidden">
+        <span id="userEmail"></span>
+        <button id="signOutBtn" class="btn btn-secondary">Sign out</button>
+      </div>
+    </header>
 
+    <main class="container">
+      <section id="setupSection" class="card warning hidden">
+        <h2>Project not configured</h2>
+        <p>
+          Missing Supabase configuration. Copy <code>env.example.js</code> to <code>env.local.js</code>
+          and fill in your <strong>SUPABASE_URL</strong> and <strong>SUPABASE_ANON_KEY</strong>.
+        </p>
+        <ol>
+          <li>Create a project at <a href="https://supabase.com/" target="_blank" rel="noreferrer">Supabase</a></li>
+          <li>Get your Project URL and anon public key</li>
+          <li>Paste them into <code>env.local.js</code></li>
+          <li>Run the SQL in <code>supabase.sql</code> in the Supabase SQL editor</li>
+        </ol>
+      </section>
+
+      <section id="authSection" class="card">
+        <div class="tabs">
+          <button id="tabSignIn" class="tab active" data-target="signInPane">Sign in</button>
+          <button id="tabSignUp" class="tab" data-target="signUpPane">Sign up</button>
+        </div>
+
+        <div id="signInPane" class="tab-pane active">
+          <form id="signInForm" class="form-grid">
+            <label>Email <input id="signInEmail" type="email" required /></label>
+            <label>Password <input id="signInPassword" type="password" minlength="6" required /></label>
+            <button type="submit" class="btn">Sign in</button>
+          </form>
+        </div>
+
+        <div id="signUpPane" class="tab-pane">
+          <form id="signUpForm" class="form-grid">
+            <label>Email <input id="signUpEmail" type="email" required /></label>
+            <label>Password <input id="signUpPassword" type="password" minlength="6" required /></label>
+            <label>Full name (optional) <input id="signUpName" type="text" /></label>
+            <button type="submit" class="btn">Create account</button>
+          </form>
+          <p class="muted">You may need to confirm your email depending on project settings.</p>
+        </div>
+      </section>
+
+      <section id="appSection" class="card hidden">
+        <div class="balance-row">
+          <div>
+            <h2>Balance</h2>
+            <div class="balance"><span id="balanceValue">0</span> points</div>
+          </div>
+          <div class="actions">
+            <form id="earnForm" class="inline-form">
+              <input id="earnPoints" type="number" min="1" placeholder="Earn" required />
+              <input id="earnDesc" type="text" placeholder="Description (optional)" />
+              <button class="btn">Add</button>
+            </form>
+            <form id="redeemForm" class="inline-form">
+              <input id="redeemPoints" type="number" min="1" placeholder="Redeem" required />
+              <input id="redeemDesc" type="text" placeholder="Description (optional)" />
+              <button class="btn btn-danger">Redeem</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="history">
+          <h3>Recent activity</h3>
+          <ul id="txList" class="tx-list"></ul>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <!-- Optional local env. Do not commit real keys. -->
+    <script src="./env.local.js"></script>
+    <!-- App entry; uses ES modules -->
+    <script type="module" src="./assets/scripts/app.js"></script>
+  </body>
+</html>
